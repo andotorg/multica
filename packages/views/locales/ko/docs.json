@@ -13,6 +13,7 @@
     "history": "기록",
     "more": "더 보기",
     "copy_link": "링크 복사",
+    "download_markdown": "Markdown 다운로드",
     "open_folder": "폴더 열기",
     "new_workspace_doc": "워크스페이스 문서 만들기",
     "new_workspace_folder": "워크스페이스 폴더 만들기",
@@ -99,6 +100,8 @@
   "view_history": "기록 보기",
   "outline": "개요",
   "link_copied": "링크를 복사했습니다",
+  "download_started": "다운로드를 시작했습니다",
+  "download_failed": "다운로드할 수 없습니다",
   "comments": {
     "title": "댓글",
     "add": "댓글",

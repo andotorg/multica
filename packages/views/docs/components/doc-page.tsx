@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useReducedMotion } from "@multica/core/appearance";
 import { UI_EASE_IN, UI_EASE_OUT, UI_MOTION_DURATION } from "@multica/ui/lib/motion";
 import {
+  Download,
   Globe,
   History,
   Link as LinkIcon,
@@ -62,6 +63,7 @@ import { AppLink, useNavigation } from "../../navigation";
 import { useRestoredScrollRef } from "../../platform/scroll-restoration";
 import { useT, useTimeAgo } from "../../i18n";
 import { useDocDraft } from "./use-doc-draft";
+import { docMarkdownFilename, downloadDocMarkdown } from "./doc-markdown-download";
 import { useDocCollab, type DocCollaborator } from "./use-doc-collab";
 import { findDocSession, liveEditingOff, peekDocLive, prefetchDocLive } from "./doc-live-session";
 import { useLiveDocTitle } from "./use-live-doc-title";
@@ -331,6 +333,7 @@ function DocEditor({ doc, restoreScroll }: { doc: Doc; restoreScroll: boolean })
   // reloaded inside that pause, and loading the latest copy after a conflict,
   // which would otherwise leave the editor holding text the draft never got.
   const soloEditor = useRef<ContentEditorRef>(null);
+  const liveEditor = useRef<ContentEditorRef>(null);
   const changeRef = useRef(change);
   changeRef.current = change;
   const flushSoloEditor = useCallback(() => {
@@ -438,6 +441,24 @@ function DocEditor({ doc, restoreScroll }: { doc: Doc; restoreScroll: boolean })
   };
   const titleValue = solo ? draft.title : liveTitle.value;
   const headerTitle = titleValue.trim() || t(($) => $.untitled);
+  // Export the body as the editor holds it. Solo edits reach the draft after a
+  // pause, so flush first; the live editor is the source of truth while it is
+  // up, with the saved copy standing in until then.
+  const downloadMarkdown = () => {
+    try {
+      let content: string;
+      if (solo) {
+        soloEditor.current?.flushPendingUpdate();
+        content = soloEditor.current?.getMarkdown() || draft.content || doc.content;
+      } else {
+        content = liveEditor.current?.getMarkdown() || doc.content;
+      }
+      downloadDocMarkdown(content, docMarkdownFilename(titleValue, t(($) => $.untitled)));
+      toast.success(t(($) => $.download_started));
+    } catch {
+      toast.error(t(($) => $.download_failed));
+    }
+  };
   const docIssueCreate = useMemo(
     () => ({ docId: doc.id, docTitle: headerTitle }),
     [doc.id, headerTitle],
@@ -528,6 +549,10 @@ function DocEditor({ doc, restoreScroll }: { doc: Doc; restoreScroll: boolean })
                 <DropdownMenuItem onClick={copyLink}>
                   <LinkIcon />
                   {t(($) => $.actions.copy_link)}
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={downloadMarkdown}>
+                  <Download />
+                  {t(($) => $.actions.download_markdown)}
                 </DropdownMenuItem>
                 <DropdownMenuItem render={<AppLink href={p.docHistory(doc.id)} />}>
                   <History />
@@ -695,6 +720,7 @@ function DocEditor({ doc, restoreScroll }: { doc: Doc; restoreScroll: boolean })
                       <div hidden={!showLiveEditor}>
                         <ContentEditor
                           key={live.generation}
+                          ref={liveEditor}
                           collaboration={live.collaboration}
                           onReady={() => setEditorReadyFor(live.generation)}
                           selectionAction={commentAction}

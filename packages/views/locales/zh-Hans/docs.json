@@ -13,6 +13,7 @@
     "history": "历史",
     "more": "更多",
     "copy_link": "复制链接",
+    "download_markdown": "下载 Markdown",
     "open_folder": "打开文件夹页",
     "new_workspace_doc": "新建工作区文档",
     "new_workspace_folder": "新建工作区文件夹",
@@ -99,6 +100,8 @@
   "view_history": "查看历史",
   "outline": "大纲",
   "link_copied": "链接已复制",
+  "download_started": "已开始下载",
+  "download_failed": "下载失败",
   "comments": {
     "title": "评论",
     "add": "评论",

@@ -13,6 +13,7 @@
     "history": "History",
     "more": "More",
     "copy_link": "Copy link",
+    "download_markdown": "Download Markdown",
     "open_folder": "Open folder",
     "new_workspace_doc": "New workspace doc",
     "new_workspace_folder": "New workspace folder",
@@ -99,6 +100,8 @@
   "view_history": "View history",
   "outline": "Outline",
   "link_copied": "Link copied",
+  "download_started": "Download started",
+  "download_failed": "Couldn't download",
   "comments": {
     "title": "Comments",
     "add": "Comment",

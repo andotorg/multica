@@ -13,6 +13,7 @@
     "history": "История",
     "more": "Ещё",
     "copy_link": "Копировать ссылку",
+    "download_markdown": "Скачать Markdown",
     "open_folder": "Открыть папку",
     "new_workspace_doc": "Новый документ пространства",
     "new_workspace_folder": "Новая папка пространства",
@@ -99,6 +100,8 @@
   "view_history": "Открыть историю",
   "outline": "Содержание",
   "link_copied": "Ссылка скопирована",
+  "download_started": "Загрузка начата",
+  "download_failed": "Не удалось скачать",
   "comments": {
     "title": "Комментарии",
     "add": "Комментировать",

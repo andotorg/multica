@@ -13,6 +13,7 @@
     "history": "Historique",
     "more": "Plus",
     "copy_link": "Copier le lien",
+    "download_markdown": "Télécharger le Markdown",
     "open_folder": "Ouvrir le dossier",
     "new_workspace_doc": "Nouveau document d'espace",
     "new_workspace_folder": "Nouveau dossier d'espace",
@@ -99,6 +100,8 @@
   "view_history": "Voir l'historique",
   "outline": "Plan",
   "link_copied": "Lien copié",
+  "download_started": "Téléchargement démarré",
+  "download_failed": "Échec du téléchargement",
   "comments": {
     "title": "Commentaires",
     "add": "Commenter",

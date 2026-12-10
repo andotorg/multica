@@ -13,6 +13,7 @@
     "history": "履歴",
     "more": "その他",
     "copy_link": "リンクをコピー",
+    "download_markdown": "Markdown をダウンロード",
     "open_folder": "フォルダーを開く",
     "new_workspace_doc": "ワークスペースドキュメントを作成",
     "new_workspace_folder": "ワークスペースフォルダを作成",
@@ -99,6 +100,8 @@
   "view_history": "履歴を表示",
   "outline": "目次",
   "link_copied": "リンクをコピーしました",
+  "download_started": "ダウンロードを開始しました",
+  "download_failed": "ダウンロードできませんでした",
   "comments": {
     "title": "コメント",
     "add": "コメント",
